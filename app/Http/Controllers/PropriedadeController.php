@@ -3,92 +3,51 @@
 namespace App\Http\Controllers;
 
 use App\Models\Propriedade;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 class PropriedadeController extends Controller
 {
-    public function index()
+    private function dados(Request $request): array
     {
-        $propriedades = Propriedade::all();
+        $required = $request->isMethod('post') ? 'required' : 'sometimes|required';
 
-        return response()->json(
-        $propriedades,
-        200
-     );
-    }
-
-    public function store(Request $request)
-    {
-        $dados = $request->validate([
-            'usuario_id' => 'required|integer|exists:usuarios,id',
-            'nome' => 'required|string|max:100',
-            'localizacao' => 'required|string|max:150',
-            'hectares' => 'required|numeric|min:0',
-            'tipo_solo' => 'nullable|string|max:100'
+        return $request->validate([
+            'usuario_id' => "$required|integer|exists:users,id",
+            'nome' => "$required|string|max:100",
+            'localizacao' => "$required|string|max:150",
+            'hectares' => "$required|numeric|min:0|max:9999999999.99|decimal:0,2",
+            'tipo_solo' => 'nullable|string|max:100',
         ]);
-
-        $propriedade = Propriedade::create($dados);
-
-        return response()->json(
-            $propriedade,
-            201
-        );
     }
 
-    public function show(string $id)
+    public function index(): JsonResponse
     {
-        $propriedade = Propriedade::find($id);
-
-        if (!$propriedade) {
-            return response()->json([
-                'erro' => 'Propriedade não encontrada.'
-            ], 404);
-        }
-
-        return response()->json(
-            $propriedade,
-            200
-        );
+        return response()->json(Propriedade::orderBy('nome')->orderBy('id')->get());
     }
 
-    public function update(Request $request, string $id)
+    public function store(Request $request): JsonResponse
     {
-        $propriedade = Propriedade::find($id);
-
-        if (!$propriedade) {
-            return response()->json([
-                'erro' => 'Propriedade não encontrada.'
-            ], 404);
-        }
-
-        $dados = $request->validate([
-            'usuario_id' => 'sometimes|integer|exists:usuarios,id',
-            'nome' => 'sometimes|string|max:100',
-            'localizacao' => 'sometimes|string|max:150',
-            'hectares' => 'sometimes|numeric|min:0',
-            'tipo_solo' => 'nullable|string|max:100'
-        ]);
-
-        $propriedade->update($dados);
-
-        return response()->json(
-            $propriedade,
-            200
-        );
+        return response()->json(Propriedade::create($this->dados($request)), 201);
     }
 
-    public function destroy(string $id)
+    public function show(Propriedade $propriedade): JsonResponse
     {
-        $propriedade = Propriedade::find($id);
+        return response()->json($propriedade);
+    }
 
-        if (!$propriedade) {
-            return response()->json([
-                'erro' => 'Propriedade não encontrada.'
-            ], 404);
-        }
+    public function update(Request $request, Propriedade $propriedade): JsonResponse
+    {
+        $propriedade->update($this->dados($request));
 
+        return response()->json($propriedade->refresh());
+    }
+
+    public function destroy(Propriedade $propriedade): Response
+    {
         $propriedade->delete();
 
-        return response()->json(null, 204);
+        return response()->noContent();
     }
 }

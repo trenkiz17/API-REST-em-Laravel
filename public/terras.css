@@ -1,0 +1,42 @@
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1100px,92%);background:#f4f5ef;color:#163e32;font:16px/1.5 system-ui,sans-serif}
+header,.tools,.actions,dl{display:flex;gap:12px;align-items:center}
+header{justify-content:space-between;padding:24px 0;font-size:14px}
+header strong{font-size:25px;letter-spacing:-1px}
+.cover{isolation:isolate;position:relative;background:#173f34;color:white;border-radius:22px;padding:clamp(22px,4vw,44px);overflow:hidden}
+svg{position:absolute;right:0;bottom:0;height:100%;z-index:-1}
+small{color:#deefaa;letter-spacing:.14em;font-size:11px;font-weight:700}
+h1{font:normal clamp(32px,6vw,68px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:14px 0 25px}
+button,input,select{font:inherit;color:inherit;padding:11px 15px;border:1px solid #d5ded6;background:white;border-radius:10px;min-width:0}
+button{background:#dbf488;border-color:transparent;font-weight:650;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+button:hover{filter:brightness(.94)}
+.secondary{background:#e4ede6}
+.danger{background:#ffeee8;color:#a0311d}
+dl>div,article,dialog{background:white;border:1px solid #dfe6dd;border-radius:16px;padding:20px}
+dl>div{flex:1;align-self:stretch}
+dt,.city,footer,#status{font-size:14px;color:#51675e}
+dd{margin:5px 0 0;font-size:clamp(21px,3vw,32px);font-weight:650;letter-spacing:-.04em}
+.tools{margin-top:30px;flex-wrap:wrap}
+.tools input{flex:1 1 280px}
+article{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:15px;align-items:center;margin-bottom:9px}
+article,dd,dialog{overflow-wrap:anywhere}
+footer{padding:28px 0}
+dialog{width:min(440px,94%);color:inherit;padding:26px}
+dialog::backdrop{background:#09231c99}
+fieldset{min-width:0;border:0;padding:0;margin:0}
+h2{margin:0 0 18px}
+label{font-size:14px;display:block;margin-bottom:10px}
+label>*{display:block;width:100%;margin-top:4px;font-size:16px}
+#error{color:#992911}
+.actions{justify-content:flex-end}
+@media(max-width:780px){
+svg{opacity:.35;height:78%}
+dl{gap:6px;align-items:stretch}
+dl>div{padding:12px 8px;min-width:0}
+dt{font-size:12px;min-height:36px}
+article{grid-template-columns:1fr auto;gap:8px}
+article>div{grid-column:1/-1}
+article .actions{justify-content:start}
+.tools select{flex:1}
+}

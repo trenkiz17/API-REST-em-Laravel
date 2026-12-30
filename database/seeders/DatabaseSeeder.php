@@ -3,23 +3,30 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        if (! app()->environment(['local', 'testing'])) {
+            return;
+        }
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        $usuario = User::firstOrCreate(
+            ['email' => 'demo@example.test'],
+            ['name' => 'Equipe de demonstração', 'password' => Str::random(48)]
+        );
+
+        foreach ([
+            ['Sítio Ipê', 'Vespasiano, MG', 18.75, 'Argiloso'],
+            ['Fazenda Horizonte', 'Lagoa Santa, MG', 145, 'Arenoso'],
+            ['Chácara das Flores', 'Pedro Leopoldo, MG', 6.5, 'Argiloso'],
+        ] as [$nome, $localizacao, $hectares, $tipo_solo]) {
+            $usuario->propriedades()->firstOrCreate(
+                compact('nome'), compact('localizacao', 'hectares', 'tipo_solo')
+            );
+        }
     }
 }
